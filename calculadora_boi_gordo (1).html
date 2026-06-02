@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculador de Peso Arroba de Boi</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --verde-escuro: #1a3a1a;
+  --dourado: #d4a017;
+  --dourado-claro: #f0c040;
+  --dourado-brilho: #ffe066;
+  --marrom-escuro: #2c1a06;
+  --marrom: #5a3010;
+  --marrom-claro: #8b5e2a;
+  --creme: #f5e6c8;
+
+}
+body {
+  font-family: 'Roboto Condensed', sans-serif;
+  background: var(--verde-escuro);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, #3d7a2520 0%, transparent 70%),
+    linear-gradient(180deg, #0d1f0d 0%, #1a3a1a 40%, #1e4a10 100%);
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(212,160,23,.04) 0, rgba(212,160,23,.04) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(212,160,23,.04) 0, rgba(212,160,23,.04) 1px, transparent 1px, transparent 40px);
+  z-index: 0;
+}
+.wrapper { position: relative; z-index: 1; width: 100%; max-width: 460px; }
+.card {
+  background: linear-gradient(180deg, #2c1a06 0%, #1a0e02 100%);
+  border-radius: 8px;
+  border: 3px solid var(--dourado);
+  box-shadow: 0 0 0 6px #1a3a1a, 0 0 0 8px var(--dourado), 0 20px 60px rgba(0,0,0,.7);
+  overflow: hidden;
+  animation: aparecer .5s ease both;
+}
+@keyframes aparecer {
+  from { opacity:0; transform:translateY(20px) scale(.97); }
+  to   { opacity:1; transform:none; }
+}
+.topo {
+  background: linear-gradient(180deg, #0d1a0d 0%, #1a3a1a 60%, #2d5a1b 100%);
+  padding: 1.5rem 1rem 1rem;
+  text-align: center;
+  border-bottom: 3px solid var(--dourado);
+  position: relative;
+}
+.topo::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--dourado-brilho), transparent);
+}
+.logo-img {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 4px 16px rgba(212,160,23,.5));
+  animation: pulso 3s ease-in-out infinite;
+}
+@keyframes pulso {
+  0%,100% { filter: drop-shadow(0 4px 16px rgba(212,160,23,.4)); }
+  50%      { filter: drop-shadow(0 4px 24px rgba(212,160,23,.8)); }
+}
+
+.corpo { padding: 1.25rem 1.5rem 1.5rem; }
+.faixa {
+  background: linear-gradient(90deg, var(--marrom-escuro), var(--marrom), var(--marrom-escuro));
+  border-top: 2px solid var(--dourado);
+  border-bottom: 2px solid var(--dourado);
+  text-align: center; padding: .4rem 1rem; margin-bottom: 1.25rem; position: relative;
+}
+.faixa::before,.faixa::after { content:'◆'; color:var(--dourado); font-size:10px; position:absolute; top:50%; transform:translateY(-50%); }
+.faixa::before { left:10px; } .faixa::after { right:10px; }
+.faixa span { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:.2em; color:var(--dourado-claro); text-transform:uppercase; }
+.campo { margin-bottom:1rem; }
+label { display:block; font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dourado-claro); margin-bottom:5px; }
+.input-wrap { position:relative; display:flex; align-items:center; }
+.input-prefix { position:absolute; left:12px; font-family:'Oswald',sans-serif; font-size:14px; font-weight:600; color:var(--dourado); pointer-events:none; z-index:1; }
+input[type="number"] {
+  width:100%; background:#0f0a04; border:2px solid var(--marrom-claro); border-radius:4px;
+  padding:.7rem 1rem .7rem 2.5rem; font-family:'Courier New',monospace; font-size:18px;
+  color:var(--creme); outline:none; transition:border-color .2s, box-shadow .2s;
+  -moz-appearance:textfield;
+}
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance:none; }
+input:focus { border-color:var(--dourado); box-shadow:0 0 0 3px rgba(212,160,23,.2); color:#fff; }
+input::placeholder { color:#4a3a20; font-size:14px; }
+.btn-calcular {
+  width:100%; margin-top:.25rem; padding:.85rem;
+  background:linear-gradient(180deg, var(--dourado-claro) 0%, var(--dourado) 50%, #a07810 100%);
+  border:none; border-radius:4px; font-family:'Oswald',sans-serif; font-size:18px; font-weight:700;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--marrom-escuro); cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .1s, box-shadow .1s;
+}
+.btn-calcular:hover { background:linear-gradient(180deg, var(--dourado-brilho) 0%, var(--dourado-claro) 50%, var(--dourado) 100%); box-shadow:0 6px 20px rgba(212,160,23,.4); }
+.btn-calcular:active { transform:scale(.98); }
+.btn-limpar {
+  width:100%; margin-top:.6rem; padding:.5rem; background:transparent;
+  border:1px solid var(--marrom-claro); border-radius:4px; font-family:'Oswald',sans-serif;
+  font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--marrom-claro);
+  cursor:pointer; transition:border-color .2s, color .2s;
+}
+.btn-limpar:hover { border-color:var(--dourado); color:var(--dourado); }
+.erro {
+  display:none; background:rgba(180,30,30,.15); border:1px solid #8b2020; border-radius:4px;
+  color:#ff7070; font-size:13px; padding:.6rem .85rem; margin-top:.75rem;
+  font-family:'Oswald',sans-serif; letter-spacing:.05em;
+}
+.resultado { display:none; border-top:2px solid var(--dourado); margin-top:1.25rem; padding-top:1.25rem; animation:fadeUp .35s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;} }
+.metricas { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+.metrica { background:linear-gradient(180deg,#1a0e02,#0d0800); border:1px solid var(--marrom-claro); border-radius:4px; padding:.65rem .85rem; }
+.metrica-nome { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#7a5a2a; margin-bottom:3px; }
+.metrica-val  { font-family:'Courier New',monospace; font-size:16px; font-weight:700; color:var(--creme); }
+.metrica-principal {
+  background:linear-gradient(135deg,#2a1500,#1a0d00); border:2px solid var(--dourado); border-radius:4px;
+  padding:.85rem 1rem; text-align:center; margin-bottom:8px;
+  box-shadow:0 0 16px rgba(212,160,23,.15), inset 0 0 20px rgba(212,160,23,.03);
+}
+.metrica-principal .mp-label { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--dourado-claro); margin-bottom:4px; }
+.metrica-principal .mp-valor { font-family:'Oswald',sans-serif; font-size:36px; font-weight:700; color:var(--dourado-brilho); text-shadow:0 0 20px rgba(255,224,102,.5); }
+.memoria { background:#080502; border:1px dashed #3a2a0a; border-radius:4px; padding:.65rem .85rem; font-family:'Courier New',monospace; font-size:12px; color:#6a5030; line-height:2; }
+.memoria .d { color:var(--dourado-claro); }
+.rodape { background:var(--marrom-escuro); border-top:2px solid var(--dourado); padding:.6rem 1rem; text-align:center; position:relative; }
+.rodape::before { content:''; position:absolute; top:0;left:0;right:0; height:1px; background:linear-gradient(90deg,transparent,var(--dourado-brilho),transparent); }
+.rodape-espigas { font-size:18px; margin-bottom:.25rem; letter-spacing:4px; opacity:.7; }
+.rodape-texto { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--marrom-claro); }
+.rodape-texto span { color:var(--dourado); }
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="card">
+
+  <div class="topo">
+    <img src="logo.png" alt="Calculador Arroba de Boi" class="logo-img">
+  </div>
+
+  <div class="corpo">
+    <div class="faixa"><span>Informe os dados</span></div>
+
+    <div class="campo">
+      <label>⚖ Peso do boi</label>
+      <div class="input-wrap">
+        <span class="input-prefix">kg</span>
+        <input type="number" id="peso" placeholder="Ex: 480" min="0" step="any">
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>@ Preço da arroba</label>
+      <div class="input-wrap">
+        <span class="input-prefix">R$</span>
+        <input type="number" id="preco" placeholder="Ex: 320,00" min="0" step="any">
+      </div>
+    </div>
+
+    <button class="btn-calcular" onclick="calcular()">⚡ Calcular valor estimado</button>
+    <button class="btn-limpar" onclick="limpar()">✕ Limpar campos</button>
+
+    <div class="erro" id="erro"></div>
+
+    <div class="resultado" id="resultado">
+      <div class="faixa"><span>Resultado</span></div>
+
+      <div class="metrica-principal">
+        <div class="mp-label">💰 Valor estimado de venda</div>
+        <div class="mp-valor" id="r-valor">R$ 0,00</div>
+      </div>
+
+      <div class="metricas">
+        <div class="metrica">
+          <div class="metrica-nome">⚖ Peso</div>
+          <div class="metrica-val" id="r-peso">—</div>
+        </div>
+        <div class="metrica">
+          <div class="metrica-nome">@ Arrobas</div>
+          <div class="metrica-val" id="r-arrobas">—</div>
+        </div>
+      </div>
+
+      <div class="memoria" id="memoria"></div>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <div class="rodape-espigas">🌾 🐄 🌾</div>
+    <div class="rodape-texto"><span>1 arroba</span> = 15 kg &nbsp;|&nbsp; <span>peso ÷ 15 × arroba</span></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function fmt(n,d=2){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+
+function calcular(){
+  const pesoStr=document.getElementById('peso').value.trim();
+  const precoStr=document.getElementById('preco').value.trim();
+  const erro=document.getElementById('erro');
+  const resultado=document.getElementById('resultado');
+  erro.style.display='none';
+  resultado.style.display='none';
+  if(!pesoStr||!precoStr){mostrarErro('⚠ Preencha os dois campos antes de calcular.');return;}
+  const peso=parseFloat(pesoStr.replace(',','.'));
+  const preco=parseFloat(precoStr.replace(',','.'));
+  if(isNaN(peso)||isNaN(preco)){mostrarErro('⚠ Digite apenas números válidos nos campos.');return;}
+  if(peso<=0||preco<=0){mostrarErro('⚠ Os valores devem ser maiores que zero.');return;}
+  const arrobas=peso/15;
+  const valor=arrobas*preco;
+  document.getElementById('r-peso').textContent=fmt(peso)+' kg';
+  document.getElementById('r-arrobas').textContent=fmt(arrobas)+' @';
+  document.getElementById('r-valor').textContent='R$ '+fmt(valor);
+  document.getElementById('memoria').innerHTML=
+    `<span class="d">${fmt(peso)}</span> kg ÷ 15 = <span class="d">${fmt(arrobas)}</span> arrobas<br>`+
+    `<span class="d">${fmt(arrobas)}</span> @ × R$ <span class="d">${fmt(preco)}</span> = <span class="d">R$ ${fmt(valor)}</span>`;
+  resultado.style.display='block';
+}
+
+function mostrarErro(msg){const el=document.getElementById('erro');el.textContent=msg;el.style.display='block';}
+
+function limpar(){
+  document.getElementById('peso').value='';
+  document.getElementById('preco').value='';
+  document.getElementById('erro').style.display='none';
+  document.getElementById('resultado').style.display='none';
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter')calcular();});
+</script>
+</body>
+</html>
